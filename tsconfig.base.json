@@ -1,0 +1,24 @@
+{
+	"compileOnSave": false,
+	"compilerOptions": {
+		"rootDir": ".",
+		"sourceMap": true,
+		"declaration": false,
+		"moduleResolution": "node",
+		"emitDecoratorMetadata": true,
+		"experimentalDecorators": true,
+		"importHelpers": true,
+		"target": "es2023",
+		"module": "commonjs",
+		"lib": ["es2023", "dom"],
+		"skipLibCheck": true,
+		"skipDefaultLibCheck": true,
+		"baseUrl": ".",
+		"paths": {
+			"@managment-system/shared": ["libs/shared/src/index.ts"]
+		},
+		"strict": true,
+		"esModuleInterop": true
+	},
+	"exclude": ["node_modules", "tmp"]
+}

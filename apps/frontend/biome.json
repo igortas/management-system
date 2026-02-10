@@ -1,0 +1,14 @@
+{
+	"extends": "//",
+	"html": {
+		"experimentalFullSupportEnabled": true
+	},
+	"linter": {
+		"rules": {
+			"correctness": {
+				"noUnusedVariables": "off",
+				"noUnusedImports": "off"
+			}
+		}
+	}
+}
