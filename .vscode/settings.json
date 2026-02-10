@@ -1,0 +1,10 @@
+{
+	"json.schemas": [
+		{
+			"fileMatch": ["biome.json", "biome.jsonc"],
+			"url": "https://biomejs.dev/schemas/2.3.14/schema.json"
+		}
+	],
+	"json.schemaDownload.enable": true,
+	"typescript.updateImportsOnFileMove.enabled": "always"
+}

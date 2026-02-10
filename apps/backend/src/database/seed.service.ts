@@ -1,5 +1,6 @@
 import { PERMISSIONS, ROLE_PERMISSIONS } from '@managment-system/shared/constants/permissions';
 import { Inject, Injectable, Logger, type OnModuleInit } from '@nestjs/common';
+import * as bcrypt from 'bcrypt';
 import type { PostgresJsDatabase } from 'drizzle-orm/postgres-js';
 import { DRIZZLE } from './database.module';
 import * as schema from './schema';
@@ -52,11 +53,12 @@ export class SeedService implements OnModuleInit {
 			}
 		}
 
-		// 4. Insert seed users
+		// 4. Insert seed users (all with password: "password")
+		const hashedPassword = await bcrypt.hash('password', 10);
 		const seedUsers = [
-			{ name: 'Admin User', email: 'admin@test.com', roleId: roleEntities.Admin.id },
-			{ name: 'Editor User', email: 'editor@test.com', roleId: roleEntities.Editor.id },
-			{ name: 'Viewer User', email: 'viewer@test.com', roleId: roleEntities.Viewer.id }
+			{ name: 'Admin User', email: 'admin@test.com', password: hashedPassword, roleId: roleEntities.Admin.id },
+			{ name: 'Editor User', email: 'editor@test.com', password: hashedPassword, roleId: roleEntities.Editor.id },
+			{ name: 'Viewer User', email: 'viewer@test.com', password: hashedPassword, roleId: roleEntities.Viewer.id }
 		];
 		for (const userData of seedUsers) {
 			await this.db.insert(schema.users).values(userData);

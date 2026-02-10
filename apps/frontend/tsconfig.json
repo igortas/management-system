@@ -16,10 +16,11 @@
 		"types": ["vite/client"],
 		"baseUrl": ".",
 		"paths": {
-			"@managment-system/shared": ["../../libs/shared/src/index.ts"],
+			"@managment-system/shared": ["../../libs/shared/src"],
+			"@managment-system/shared/*": ["../../libs/shared/src/*"],
 			"@/*": ["./src/*"]
 		}
 	},
-	"include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.tsx", "src/**/*.vue"],
+	"include": ["env.d.ts", "src/**/*.ts", "src/**/*.d.ts", "src/**/*.tsx", "src/**/*.vue"],
 	"exclude": ["node_modules", "dist"]
 }

@@ -1,9 +1,14 @@
 const { NxAppWebpackPlugin } = require('@nx/webpack/app-plugin');
 const { join } = require('node:path');
 
-module.exports = {
+module.exports = (config, { options }) => ({
+	...config,
+	watch: options.watch ?? false,
 	output: {
 		path: join(__dirname, '../../dist/apps/backend')
+	},
+	watchOptions: {
+		ignored: ['**/node_modules/**', '**/dist/**']
 	},
 	plugins: [
 		new NxAppWebpackPlugin({
@@ -19,8 +24,9 @@ module.exports = {
 				'@nestjs/websockets',
 				'@nestjs/websockets/socket-module',
 				'@nestjs/microservices',
-				'@nestjs/microservices/microservices-module'
+				'@nestjs/microservices/microservices-module',
+				'bcrypt'
 			]
 		})
 	]
-};
+});

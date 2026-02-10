@@ -24,6 +24,7 @@
 		},
 		{
 			"plugin": "@nx/webpack/plugin",
+			"exclude": ["apps/backend/**"],
 			"options": {
 				"buildTargetName": "build",
 				"serveTargetName": "serve",
