@@ -15,7 +15,7 @@
 		"skipDefaultLibCheck": true,
 		"baseUrl": ".",
 		"paths": {
-			"@managment-system/shared": ["libs/shared/src/index.ts"]
+			"@managment-system/shared/*": ["libs/shared/src/*"]
 		},
 		"strict": true,
 		"esModuleInterop": true

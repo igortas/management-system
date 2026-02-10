@@ -6,10 +6,36 @@
 		"lint": "biome check .",
 		"lint:fix": "biome check --write .",
 		"format": "biome format --write .",
-		"ci:lint": "biome ci ."
+		"ci:lint": "biome ci .",
+		"dev:backend": "nx serve backend",
+		"dev:frontend": "nx serve frontend",
+		"dev": "nx run-many --target=serve --projects=backend,frontend",
+		"db:push": "drizzle-kit push --config apps/backend/drizzle.config.ts",
+		"db:generate": "drizzle-kit generate --config apps/backend/drizzle.config.ts",
+		"db:migrate": "drizzle-kit migrate --config apps/backend/drizzle.config.ts"
+	},
+	"dependencies": {
+		"@nestjs/common": "^11.1.13",
+		"@nestjs/config": "^4.0.3",
+		"@nestjs/core": "^11.1.13",
+		"@nestjs/platform-express": "^11.1.13",
+		"axios": "^1.13.5",
+		"drizzle-orm": "^0.45.1",
+		"express-session": "^1.19.0",
+		"nestjs-zod": "^5.1.1",
+		"pinia": "^3.0.4",
+		"postgres": "^3.4.8",
+		"reflect-metadata": "^0.2.2",
+		"rxjs": "^7.8.2",
+		"tslib": "^2.8.1",
+		"vue": "^3.5.28",
+		"vue-router": "^5.0.2",
+		"zod": "^4.3.6"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.3.14",
+		"@nestjs/schematics": "^11.0.9",
+		"@nestjs/testing": "^11.1.13",
 		"@nx/js": "^22.5.0",
 		"@nx/nest": "^22.5.0",
 		"@nx/vite": "^22.5.0",
@@ -19,8 +45,14 @@
 		"@swc-node/register": "^1.11.1",
 		"@swc/core": "^1.15.11",
 		"@swc/helpers": "^0.5.18",
+		"@types/express-session": "^1.18.2",
+		"@types/node": "^25.2.2",
+		"dotenv": "^17.2.4",
+		"@vitejs/plugin-vue": "^6.0.4",
+		"drizzle-kit": "^0.31.9",
 		"nx": "^22.5.0",
-		"tslib": "^2.8.1",
-		"typescript": "~5.9.3"
+		"typescript": "~5.9.3",
+		"vite": "^7.3.1",
+		"vue-tsc": "^3.2.4"
 	}
 }

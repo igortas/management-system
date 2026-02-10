@@ -18,7 +18,7 @@
 		"forceConsistentCasingInFileNames": true,
 		"noFallthroughCasesInSwitch": true,
 		"paths": {
-			"@managment-system/shared": ["../../libs/shared/src/index.ts"]
+			"@managment-system/shared/*": ["../../libs/shared/src/*"]
 		}
 	},
 	"include": ["src/**/*"],
