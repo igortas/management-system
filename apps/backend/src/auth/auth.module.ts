@@ -14,7 +14,7 @@ import { AuthService } from './auth.service';
 				if (!secret) throw new Error('JWT_SECRET environment variable is required');
 				return {
 					secret,
-				signOptions: { expiresIn: '24h' }
+					signOptions: { expiresIn: '24h' }
 				};
 			}
 		})

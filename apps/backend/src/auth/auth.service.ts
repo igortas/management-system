@@ -17,7 +17,7 @@ export class AuthService {
 				email: schema.users.email,
 				isActive: schema.users.isActive,
 				roleId: schema.users.roleId,
-				roleName: schema.roles.name,
+				roleName: schema.roles.name
 			})
 			.from(schema.users)
 			.innerJoin(schema.roles, eq(schema.users.roleId, schema.roles.id))

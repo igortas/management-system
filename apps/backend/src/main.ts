@@ -1,15 +1,16 @@
+import * as path from 'node:path';
 import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { drizzle } from 'drizzle-orm/postgres-js';
 import { migrate } from 'drizzle-orm/postgres-js/migrator';
-import * as path from 'node:path';
 import postgres from 'postgres';
 import { AppModule } from './app/app.module';
 
 async function runMigrations() {
 	const logger = new Logger('Migrations');
-	const migrationsFolder = process.env.MIGRATIONS_FOLDER
-		|| path.join(process.cwd(), 'apps', 'backend', 'src', 'database', 'migrations');
+	const migrationsFolder =
+		process.env.MIGRATIONS_FOLDER ||
+		path.join(process.cwd(), 'apps', 'backend', 'src', 'database', 'migrations');
 
 	const client = postgres({
 		host: process.env.DATABASE_HOST || 'localhost',

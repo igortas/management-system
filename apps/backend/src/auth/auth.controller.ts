@@ -1,6 +1,15 @@
 import { loginSchema } from '@managment-system/shared/schemas/auth.schema';
 import type { LoginPayload } from '@managment-system/shared/types/index';
-import { Body, Controller, Get, Headers, HttpCode, HttpStatus, Post, UsePipes } from '@nestjs/common';
+import {
+	Body,
+	Controller,
+	Get,
+	Headers,
+	HttpCode,
+	HttpStatus,
+	Post,
+	UsePipes
+} from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { ZodValidationPipe } from 'nestjs-zod';
 import { AuthService } from './auth.service';

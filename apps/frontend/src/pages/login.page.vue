@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { loginSchema } from '@managment-system/shared/schemas/auth.schema';
+import { isResponseError } from 'up-fetch';
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { isResponseError } from 'up-fetch';
 import { useLoginMutation } from '@/features/auth/auth.composable';
 
 const router = useRouter();
@@ -18,13 +19,19 @@ const errorMessage = computed(() => {
 	return 'Invalid email or password';
 });
 
+const validationError = ref('');
+
 async function handleLogin() {
-	try {
-		await mutateAsync({ email: email.value, password: password.value });
-		router.push('/');
-	} catch {
-		// error is handled by the mutation's error ref
+	validationError.value = '';
+	const result = loginSchema.safeParse({ email: email.value, password: password.value });
+	if (!result.success) {
+		validationError.value = result.error.issues[0].message;
+		return;
 	}
+	try {
+		await mutateAsync(result.data);
+		router.push('/');
+	} catch {}
 }
 </script>
 
@@ -58,6 +65,7 @@ async function handleLogin() {
 				/>
 			</div>
 
+			<div v-if="validationError" class="error">{{ validationError }}</div>
 			<div v-if="errorMessage" class="error">{{ errorMessage }}</div>
 
 			<button type="submit" class="login-btn" :disabled="isPending">

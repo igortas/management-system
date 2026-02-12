@@ -1,9 +1,10 @@
+import '@/styles/modal.css';
 import { VueQueryPlugin } from '@tanstack/vue-query';
 import { createPinia } from 'pinia';
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate';
 import { createApp } from 'vue';
-import App from '@/app.vue';
 import { queryClient } from '@/api/queryClient';
+import App from '@/app.vue';
 import router from '@/router';
 
 const pinia = createPinia();

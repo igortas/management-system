@@ -17,9 +17,7 @@ export class AttachUserMiddleware implements NestMiddleware {
 				const token = authHeader.slice(7);
 				const payload = this.jwtService.verify(token);
 				(req as any).user = await this.authService.getUserWithPermissions(payload.sub);
-			} catch {
-				// Invalid token — continue without user
-			}
+			} catch {}
 		}
 		next();
 	}

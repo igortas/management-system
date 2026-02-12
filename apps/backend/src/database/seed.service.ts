@@ -23,7 +23,6 @@ export class SeedService implements OnModuleInit {
 	private async seed() {
 		this.logger.log('Seeding database...');
 
-		// 1. Insert permissions
 		const permEntities: Record<string, { id: number }> = {};
 		for (const [, value] of Object.entries(PERMISSIONS)) {
 			const [inserted] = await this.db
@@ -33,7 +32,6 @@ export class SeedService implements OnModuleInit {
 			permEntities[value] = inserted;
 		}
 
-		// 2. Insert roles
 		const roleEntities: Record<string, { id: number }> = {};
 		for (const roleName of Object.keys(ROLE_PERMISSIONS)) {
 			const [inserted] = await this.db
@@ -43,7 +41,6 @@ export class SeedService implements OnModuleInit {
 			roleEntities[roleName] = inserted;
 		}
 
-		// 3. Insert role_permissions join rows
 		for (const [roleName, permKeys] of Object.entries(ROLE_PERMISSIONS)) {
 			for (const permKey of permKeys) {
 				await this.db.insert(schema.rolePermissions).values({
@@ -53,12 +50,26 @@ export class SeedService implements OnModuleInit {
 			}
 		}
 
-		// 4. Insert seed users (all with password: "password")
 		const hashedPassword = await bcrypt.hash('password', 10);
 		const seedUsers = [
-			{ name: 'Admin User', email: 'admin@test.com', password: hashedPassword, roleId: roleEntities.Admin.id },
-			{ name: 'Editor User', email: 'editor@test.com', password: hashedPassword, roleId: roleEntities.Editor.id },
-			{ name: 'Viewer User', email: 'viewer@test.com', password: hashedPassword, roleId: roleEntities.Viewer.id }
+			{
+				name: 'Admin User',
+				email: 'admin@test.com',
+				password: hashedPassword,
+				roleId: roleEntities.Admin.id
+			},
+			{
+				name: 'Editor User',
+				email: 'editor@test.com',
+				password: hashedPassword,
+				roleId: roleEntities.Editor.id
+			},
+			{
+				name: 'Viewer User',
+				email: 'viewer@test.com',
+				password: hashedPassword,
+				roleId: roleEntities.Viewer.id
+			}
 		];
 		for (const userData of seedUsers) {
 			await this.db.insert(schema.users).values(userData);

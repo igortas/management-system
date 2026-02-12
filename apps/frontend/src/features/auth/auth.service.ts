@@ -1,9 +1,9 @@
+import type { User } from '@managment-system/shared';
 import { authResponseSchema } from '@managment-system/shared/schemas/auth.schema';
 import { userSchema } from '@managment-system/shared/schemas/user.schema';
 import api from '@/api/client';
 import { emptyUser } from '@/features/auth/auth.constants';
-import { LoginResponse, LoginCredentials } from '@/features/auth/auth.types';
-import { User } from '@managment-system/shared';
+import type { LoginCredentials, LoginResponse } from '@/features/auth/auth.types';
 
 export const authService = {
 	async fetchCurrentUser(): Promise<User> {
